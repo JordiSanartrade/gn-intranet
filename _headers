@@ -1,0 +1,17 @@
+# Capçaleres de seguretat de la intranet a Cloudflare Pages.
+#
+# Auditoria de seguretat 2026-11-30 (troballa MITJANA-3): la CSP principal de
+# l'app va per <meta> a l'index.html (vegeu `vite.config.js`, plugin `gn-csp`),
+# però `frame-ancestors`, `X-Frame-Options` i HSTS el navegador els IGNORA en una
+# meta — han d'anar per capçalera HTTP. Això només ho permet Cloudflare Pages (la
+# Demo i qualsevol intranet servida des d'allà), NO GitHub Pages (GN), que
+# serveix aquest fitxer com a estàtic inert.
+#
+# Només AFEGEIXEN: `frame-ancestors 'none'` és una política CSP a part que es
+# combina amb la del <meta> sense afluixar-la; no toca scripts, estils ni cap
+# altre recurs. L'únic marc de l'app (el preview de correu, `srcDoc` same-origin)
+# NO és un «frame ancestor» i no es veu afectat.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
