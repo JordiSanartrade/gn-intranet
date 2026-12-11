@@ -1,0 +1,1 @@
+import{ca as e}from"./auth-C8ytDmDG.js";var t=new Set(e.map(e=>e.id));function n(e,t){return e(`administracio.rols.${t}`)}function r(e,r){let i=typeof r?.nom==`string`?r.nom.trim():``;if(i)return i;let a=r?.plantilla??r?.clau;return t.has(a)?n(e,a):r?.clau??``}function i(e,r){return t.has(r)?n(e,r):r??``}export{r as n,n as r,i as t};

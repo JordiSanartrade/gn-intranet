@@ -1,0 +1,1 @@
+import{Li as e}from"./auth-C8ytDmDG.js";async function t(){let{data:t,error:n}=await e.from(`rols`).select(`clau, nom, plantilla, sistema, ordre`).eq(`amagat`,!1).order(`ordre`).order(`clau`);if(n)throw n;return t??[]}export{t};
