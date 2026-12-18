@@ -1,0 +1,1 @@
+import{Fa as e,Va as t}from"./auth-D8rcnlwC.js";function n(){let n=e(`inventari`,`numeros`),r=t();return n&&!r}export{n as t};

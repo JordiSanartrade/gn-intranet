@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BLXQ4ufn.js";import{D as t,E as n,d as r}from"./index-CDZtzCBe.js";var i=e({presenciaDeMarques:()=>a});function a(e,i=new Date){let a=new Map;for(let o of e||[])r(o)&&!t(o,i)&&a.set(o.usuari_id,n(o).some(e=>!e.fi)?`pausa`:`dins`);return a}export{i as n,a as t};

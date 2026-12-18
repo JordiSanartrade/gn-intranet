@@ -1,0 +1,1 @@
+var e=0x7fffffff;function t(t){let n=Number(t);return!Number.isInteger(n)||n<1||n>e?``:`#A-${String(n).padStart(4,`0`)}`}function n(t){let n=String(t??``).trim();if(!n)return null;let r=/^#?\s*(?:A[\s-]?)?(\d{1,10})$/i.exec(n);if(!r)return null;let i=Number(r[1]);return!Number.isInteger(i)||i<1||i>e?null:i}export{t as n,n as t};
