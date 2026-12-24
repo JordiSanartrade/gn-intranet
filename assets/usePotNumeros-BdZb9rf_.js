@@ -1,0 +1,1 @@
+import{po as e,yo as t}from"./auth-DSzhkM24.js";function n(){let n=e(`inventari`,`numeros`),r=t();return n&&!r}export{n as t};

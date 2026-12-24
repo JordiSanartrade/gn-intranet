@@ -1,0 +1,1 @@
+import{do as e}from"./auth-DSzhkM24.js";function t(){let t=e(`material`,`tipus`)===!0,n=e(`material`,`caducitat`)===!0,r=e(`material`,`retorn`)===!0,i=e(`material`,`rebut`)===!0,a=e(`material`,`inici`)===!0;return{foto:e(`material`,`foto`)===!0,tipus:t,caducitat:t&&n,retorn:t&&r,rebut:t&&i,inici:t&&a}}export{t};

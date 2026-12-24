@@ -1,0 +1,1 @@
+import{L as e,Qo as t,po as n}from"./auth-DSzhkM24.js";function r({onEntrades:r}){let i=t(),a=n(`planilla`,`veure`);return e(`planilla`,[a&&{id:`equip`,titol:i(`planilla.pestanyes.equip`),ruta:`/planilla?vista=equip`}],r),null}export{r as default};

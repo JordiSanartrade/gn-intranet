@@ -1,0 +1,1 @@
+import{po as e,yo as t}from"./auth-DSzhkM24.js";function n(){let t=e(`fitxatge`,`veure_sala`),n=e(`fitxatge`,`veure_totes`);return t||n}function r(){let t=e(`fitxatge`,`informe`),r=n();return t&&r}function i(){let r=e(`fitxatge`,`numeros`),i=n(),a=t();return r&&i&&!a}export{r as n,n as r,i as t};

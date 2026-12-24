@@ -1,0 +1,1 @@
+var e=Object.freeze([`oberta`,`assignada`]);export{e as t};

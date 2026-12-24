@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cSlD55Mb3XTWR5fZjHine6MQSQ+PsyP3dv500559y9U=' 'sha256-mieL0doW0YqPdekUiVSnkyEEu9ZTlK5nRaI5EaVHCLA=' 'sha256-Aq7aV0G0o+KQj5O5ZPkq12eqMJ+Tc8u+a7e87ZmCZRw='; style-src 'self'; font-src 'self'; img-src 'self' blob: https://urllnyobtedbrwxclgel.supabase.co; media-src 'self' blob: https://urllnyobtedbrwxclgel.supabase.co; connect-src 'self' https://urllnyobtedbrwxclgel.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0f1115" />
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Fonts de la primera pintada (src/core/ui/tipografia.css): sense el
+         preload, el navegador no les descobreix fins que ha baixat i llegit
+         el CSS. Nomes el subset latin; el latin-ext arriba sol si cal.
+         `crossorigin` es obligatori en una font, o es baixa dues vegades. -->
+    <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Golden Numbers Intranet</title>
+    <script>
+      // Complement de public/404.html: restaura la ruta original codificada
+      // per GitHub Pages abans que arrenqui el router (fallback SPA).
+      ;(function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+            .join('?')
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          )
+        }
+      })(window.location)
+    </script>
+    <script>
+      // La pantalla d'arrencada (a sota) porta la marca de la intranet. Si aquest
+      // aparell recorda una societat (core/auth/marcaEntrada.js), el seu color i cap
+      // logo: el de la societat arriba amb l'app.
+      ;(function (arrel) {
+        try {
+          var marca = JSON.parse(localStorage.getItem('gn.marca-entrada:https://urllnyobtedbrwxclgel.supabase.co'))
+          if (!marca || !marca.nom) return
+          arrel.dataset.gnAltra = ''
+          if (/^#[0-9a-f]{6}$/.test(marca.color)) arrel.dataset.societatColor = marca.color
+        } catch (e) {
+          // Sense localStorage, la marca de la intranet.
+        }
+      })(document.documentElement)
+    </script>
+    <script>
+      // Si l'script d'entrada no arriba (una pestanya oberta just mentre es publica),
+      // l'app no arrenca i ningú més no pot recuperar la pàgina: es recarrega UN COP i,
+      // si torna a fallar abans d'un minut, un avís amb un botó. El mateix límit que
+      // src/core/carregaDiferida.js, amb una clau pròpia: si aquell acaba de recarregar
+      // per un tros caducat, l'entrada encara té el seu intent.
+      // ⚠️ Ha d'anar abans de l'script d'entrada i no pot dependre de cap altre fitxer.
+      ;(function () {
+        var CLAU = 'gn-recarrega-entrada'
+        var fet = false
+
+        function potRecarregar() {
+          try {
+            if (Date.now() - (Number(sessionStorage.getItem(CLAU)) || 0) < 60000) return false
+            sessionStorage.setItem(CLAU, String(Date.now()))
+            return true
+          } catch (e) {
+            // Sense sessionStorage no es pot garantir «un sol cop».
+            return false
+          }
+        }
+
+        function recarrega() {
+          window.location.reload()
+        }
+
+        // El mateix avís que `SenseText` (src/core/i18n/index.jsx): sense l'app no hi ha `t()`.
+        function avisa() {
+          var arrel = document.getElementById('root')
+          arrel.innerHTML =
+            '<div class="gn-sense-text" role="alert"><div class="gn-sense-text__caixa">' +
+            '<p lang="ca">No s’ha pogut carregar l’aplicació.</p>' +
+            '<p lang="es">No se ha podido cargar la aplicación.</p>' +
+            '<button type="button" class="gn-boto gn-boto--primari">Recarregar / Recargar</button>' +
+            '</div></div>'
+          arrel.querySelector('button').addEventListener('click', recarrega)
+        }
+
+        // En captura: l'error d'un `<script>` no puja fins a `window`.
+        window.addEventListener(
+          'error',
+          function (e) {
+            // No arriba l'entrada o un dels mòduls que importa (404, sense xarxa, o HTML
+            // en comptes de JavaScript).
+            var noArriba = e.target && e.target.tagName === 'SCRIPT' && e.target.type === 'module'
+            // Arriben, però de dues publicacions barrejades: no encaixen. Només abans que
+            // React substitueixi la pantalla d'arrencada; després, és un error de l'app.
+            var noEncaixa =
+              e.error instanceof SyntaxError &&
+              /\/assets\//.test(e.filename) &&
+              document.querySelector('.gn-arrencada--html')
+            if (fet || !(noArriba || noEncaixa)) return
+            fet = true
+            // Un segon de marge: la publicació pot estar acabant d'arribar.
+            if (potRecarregar()) setTimeout(recarrega, 1000)
+            else avisa()
+          },
+          true
+        )
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bavjck36.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-e-mPOznn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-router-bWKPj_wb.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-8jb9rknv.js">
+    <link rel="modulepreload" crossorigin href="/assets/auth-DSzhkM24.js">
+    <link rel="modulepreload" crossorigin href="/assets/constants-CMES2vm_.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabaseLectura-CWGMo8tA.js">
+    <link rel="modulepreload" crossorigin href="/assets/usuarisNoms-DojvDBpK.js">
+    <link rel="modulepreload" crossorigin href="/assets/dadesEmpresa-BQ7HYtFS.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-CFdGGFwk.js">
+    <link rel="stylesheet" crossorigin href="/assets/auth-DCOGBuyO.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-B7nB1Ukc.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+  <body>
+    <!-- El que hi ha a dins es veu fins que arriba l'app (React ho substitueix): la marca
+         de la intranet, escrita per `gn-marca` (vite.config.js). -->
+    <div id="root"><div class="gn-arrencada gn-arrencada--html gn-marca-fons"><div class="gn-arrencada__marca"><span class="gn-logotip"><img class="gn-logotip__img" src="/marca/gn-logo.png" srcset="/marca/gn-logo.png 1x, /marca/gn-logo@2x.png 2x" alt="Golden Numbers" width="600" height="57" /></span></div></div></div>
+  </body>
+</html>
