@@ -1,0 +1,1 @@
+import{bo as e,mo as t}from"./auth-B2gYxpdg.js";function n(){let n=t(`inventari`,`numeros`),r=e();return n&&!r}export{n as t};

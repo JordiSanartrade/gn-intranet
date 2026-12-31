@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Cloudflare Pages: un /assets/* que no existeix respon 404, i no l'index.html amb
+      un 200. Amb un 200, el service worker que s'instal·la a mitja publicació desava
+      l'HTML com si fos el JavaScript, i recarregar no ho arreglava.
+      Pages fa servir el 404.html de la carpeta més propera; a l'ARREL no n'hi pot haver
+      cap, o les rutes deixarien de rebre l'index.html (.github/workflows/deploy.yml).
+    -->
+    <title>404</title>
+  </head>
+  <body>404</body>
+</html>

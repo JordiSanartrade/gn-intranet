@@ -1,0 +1,1 @@
+import{bo as e,mo as t}from"./auth-B2gYxpdg.js";function n(){let e=t(`fitxatge`,`veure_sala`),n=t(`fitxatge`,`veure_totes`);return e||n}function r(){let e=t(`fitxatge`,`informe`),r=n();return e&&r}function i(){let r=t(`fitxatge`,`numeros`),i=n(),a=e();return r&&i&&!a}export{r as n,n as r,i as t};

@@ -1,0 +1,1 @@
+import{$o as e,L as t,mo as n}from"./auth-B2gYxpdg.js";function r({onEntrades:r}){let i=e(),a=n(`planilla`,`veure`);return t(`planilla`,[a&&{id:`equip`,titol:i(`planilla.pestanyes.equip`),ruta:`/planilla?vista=equip`}],r),null}export{r as default};
